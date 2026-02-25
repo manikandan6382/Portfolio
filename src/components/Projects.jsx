@@ -17,8 +17,16 @@ const Projects = () => {
     setFilteredProjects(filtered);
     setVisibleProjects(filtered);
     
-    // Remove opacity-0 after a short delay to trigger animations
+    // Remove opacity-0 from all animate-on-scroll elements after page load
     setTimeout(() => {
+      // Handle section header
+      const sectionHeader = projectsRef.current?.querySelector('.animate-on-scroll');
+      if (sectionHeader) {
+        sectionHeader.classList.remove('opacity-0');
+        sectionHeader.classList.add('animate-fadeInUp');
+      }
+      
+      // Handle project cards
       const cards = projectsRef.current?.querySelectorAll('.project-card-animate');
       cards?.forEach((card) => {
         card.classList.remove('opacity-0');
