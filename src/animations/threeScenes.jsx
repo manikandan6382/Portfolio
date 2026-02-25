@@ -2,6 +2,66 @@ import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Float, Text, Stars, MeshDistortMaterial } from '@react-three/drei';
 import { useRef, useMemo, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
+
+// Space Scene Component
+export const SpaceScene = () => {
+  const starsRef = useRef();
+  
+  const stars = useMemo(() => {
+    const positions = new Float32Array(10000 * 3);
+    const colors = new Float32Array(10000 * 3);
+    
+    for (let i = 0; i < 10000 * 3; i += 3) {
+      positions[i] = (Math.random() - 0.5) * 50;
+      positions[i + 1] = (Math.random() - 0.5) * 50;
+      positions[i + 2] = (Math.random() - 0.5) * 50;
+      
+      const brightness = Math.random() * 0.8 + 0.2;
+      colors[i] = brightness;
+      colors[i + 1] = brightness;
+      colors[i + 2] = brightness;
+    }
+    
+    return { positions, colors };
+  }, []);
+
+  useFrame((state) => {
+    if (starsRef.current) {
+      starsRef.current.rotation.y += 0.0001;
+      starsRef.current.rotation.x += 0.00005;
+    }
+  });
+
+  return (
+    <>
+      <points ref={starsRef}>
+        <bufferGeometry>
+          <bufferAttribute
+            attach="attributes-position"
+            count={stars.positions.length / 3}
+            array={stars.positions}
+            itemSize={3}
+          />
+          <bufferAttribute
+            attach="attributes-color"
+            count={stars.colors.length / 3}
+            array={stars.colors}
+            itemSize={3}
+          />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.1}
+          vertexColors
+          transparent
+          opacity={0.8}
+          sizeAttenuation
+        />
+      </points>
+      <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+    </>
+  );
+};
 
 // Particle Background Component
 export const ParticleBackground = () => {

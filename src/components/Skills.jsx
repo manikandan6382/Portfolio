@@ -91,6 +91,108 @@ const Skills = () => {
     return () => observer.disconnect();
   }, [currentSkills, animatedSkills]);
 
+  // Handle category changes - re-animate new skill items
+  useEffect(() => {
+    setTimeout(() => {
+      const skillItems = skillsRef.current?.querySelectorAll('.skill-item');
+      skillItems?.forEach((item, index) => {
+        // Reset animation state
+        item.classList.add('opacity-0');
+        item.classList.remove('animate-fadeInUp');
+        
+        // Reset progress bar
+        const progressBar = item.querySelector('.skill-progress');
+        if (progressBar && progressBar.dataset.width) {
+          progressBar.style.width = '0%';
+        }
+        
+        // Reset percentage
+        const percentage = item.querySelector('.skill-percentage');
+        if (percentage) {
+          percentage.textContent = '0%';
+        }
+        
+        // Re-animate after a short delay
+        setTimeout(() => {
+          item.classList.remove('opacity-0');
+          item.classList.add('animate-fadeInUp');
+          item.style.transform = 'translateY(0px)';
+          
+          // Animate progress bar
+          if (progressBar && progressBar.dataset.width) {
+            progressBar.offsetHeight; // Trigger reflow
+            progressBar.style.width = progressBar.dataset.width;
+          }
+          
+          // Animate percentage counter
+          if (percentage && percentage.dataset.target) {
+            const target = parseInt(percentage.dataset.target);
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= target) {
+                current = target;
+                clearInterval(timer);
+              }
+              percentage.textContent = Math.round(current) + '%';
+            }, 30);
+          }
+        }, 100 + index * 50);
+      });
+    }, 50);
+  }, [selectedCategory]);
+
+  // Animate CategoryCard progress bars and skill distribution
+  useEffect(() => {
+    setTimeout(() => {
+      // Animate CategoryCard progress bars
+      const categoryProgressBars = skillsRef.current?.querySelectorAll('.card .space-y-3 .h-full');
+      categoryProgressBars?.forEach((bar, index) => {
+        const targetWidth = bar.style.width;
+        bar.style.width = '0%';
+        
+        setTimeout(() => {
+          bar.style.transition = 'width 1s ease-out';
+          bar.style.width = targetWidth;
+        }, index * 100);
+      });
+
+      // Animate skill distribution progress bars
+      const distributionBars = skillsRef.current?.querySelectorAll('.skill-bar .skill-progress');
+      distributionBars?.forEach((bar, index) => {
+        // Store the target width as a data attribute since style gets overwritten
+        const targetWidth = bar.style.width || bar.getAttribute('data-target-width');
+        if (!bar.getAttribute('data-target-width')) {
+          bar.setAttribute('data-target-width', targetWidth);
+        }
+        
+        bar.style.width = '0%';
+        
+        setTimeout(() => {
+          bar.style.transition = 'width 1s ease-out';
+          bar.style.width = bar.getAttribute('data-target-width');
+        }, index * 100);
+      });
+
+      // Animate learning progress bars
+      const learningBars = skillsRef.current?.querySelectorAll('.learning-progress-bar');
+      learningBars?.forEach((bar, index) => {
+        const targetWidth = bar.style.width || bar.getAttribute('data-target-width');
+        if (!bar.getAttribute('data-target-width')) {
+          bar.setAttribute('data-target-width', targetWidth);
+        }
+        
+        bar.style.width = '0%';
+        
+        setTimeout(() => {
+          bar.style.transition = 'width 1s ease-out';
+          bar.style.width = bar.getAttribute('data-target-width');
+        }, index * 100);
+      });
+    }, 200);
+  }, [currentSkills]);
+
   const SkillBar = ({ skill, index }) => (
     <div
       className="skill-item opacity-0 transition-all duration-600"
@@ -196,8 +298,7 @@ const Skills = () => {
     <section
       ref={skillsRef}
       id="skills"
-      className="section"
-      style={{ background: 'var(--color-canvas-default)' }}
+      className="section relative overflow-hidden space-background"
     >
       <div className="container">
         {/* Section Header */}
@@ -294,6 +395,7 @@ const Skills = () => {
                 <div className="skill-bar">
                   <div
                     className="skill-progress"
+                    data-target-width={`${Math.round(currentSkills.reduce((acc, skill) => acc + skill.level, 0) / currentSkills.length)}%`}
                     style={{ 
                       width: `${Math.round(currentSkills.reduce((acc, skill) => acc + skill.level, 0) / currentSkills.length)}%`
                     }}
@@ -321,13 +423,14 @@ const Skills = () => {
                       <div className="skill-bar">
                         <div
                           className="skill-progress"
+                          data-target-width={`${percentage}%`}
                           style={{ 
                             width: `${percentage}%`,
                             background: category === 'frontend' 
                               ? 'linear-gradient(90deg, var(--color-accent-fg), var(--color-accent-emphasis))'
                               : category === 'tools'
-                              ? 'linear-gradient(90deg, var(--color-success-fg), var(--color-done-fg))'
-                              : 'linear-gradient(90deg, var(--color-attention-fg), var(--color-sponsors-fg))'
+                              ? 'linear-gradient(90deg, var(--color-success-fg), var(--color-success-emphasis))'
+                              : 'linear-gradient(90deg, var(--color-attention-fg), var(--color-attention-emphasis))'
                           }}
                         />
                       </div>
@@ -357,7 +460,8 @@ const Skills = () => {
                     <div className="flex items-center gap-2">
                       <div className="w-16 h-1 rounded-full overflow-hidden" style={{ background: 'var(--color-neutral-muted)' }}>
                         <div
-                          className="h-full rounded-full"
+                          className="h-full rounded-full learning-progress-bar"
+                          data-target-width={`${skill.level}%`}
                           style={{ 
                             width: `${skill.level}%`,
                             background: 'linear-gradient(90deg, var(--color-attention-fg), var(--color-sponsors-fg))'

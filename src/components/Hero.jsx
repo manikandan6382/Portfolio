@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../utils/constants';
-import { Github, Linkedin, Mail, ArrowDown, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Mail, Download, ArrowDown, ExternalLink } from 'lucide-react';
+import { ThreeCanvas, SpaceScene } from '../animations/threeScenes.jsx';
 
 const Hero = () => {
   const heroRef = useRef(null);
@@ -48,10 +49,10 @@ const Hero = () => {
     <section
       ref={heroRef}
       id="hero"
-      className="section min-h-screen flex items-center justify-center"
-      style={{ background: 'var(--color-canvas-default)' }}
+      className="section min-h-screen flex items-center justify-center relative overflow-hidden space-background"
     >
-      <div className="container">
+
+      <div className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-8">

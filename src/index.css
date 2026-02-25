@@ -2,6 +2,7 @@
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
 
+/* Global styles */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
@@ -38,6 +39,98 @@ html {
   scroll-behavior: smooth;
 }
 
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Premium space animation for Hero background */
+@keyframes spaceFloat {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: -1050px -200px;
+  }
+}
+
+/* Space animation for Hero background */
+@keyframes spaceAnimation {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: -200% -200%;
+  }
+}
+
+/* Premium space background for all sections */
+.space-background {
+  background: #0d1117;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 50px 50px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 80px 10px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 130px 90px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 110px 130px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 150px 80px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 180px 40px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 200px 120px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 250px 60px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 300px 100px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 350px 30px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 400px 140px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 450px 80px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 500px 160px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 550px 50px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 600px 110px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 650px 20px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 700px 150px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 750px 90px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 800px 130px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 850px 70px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 900px 40px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 950px 120px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 1000px 80px, rgba(255, 255, 255, 0.4), transparent);
+  background-size: 1050px 200px;
+  background-position: 0% 0%;
+  animation: spaceFloat 120s linear infinite;
+}
+
+/* GitHub exact section styles */
+.section {
+  background-color: #0d1117;
+  position: relative;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* GitHub exact card styles */
+.card {
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  background-color: #161b22;
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 1px #58a6ff;
+}
+
 /* GitHub-inspired color scheme */
 :root {
   --color-canvas-default: #0d1117;
@@ -48,10 +141,15 @@ html {
   --color-accent-fg: #58a6ff;
   --color-accent-emphasis: #1f6feb;
   --color-success-fg: #3fb950;
+  --color-success-emphasis: #1a7f37;
   --color-danger-fg: #f85149;
+  --color-danger-emphasis: #cf222e;
   --color-attention-fg: #d29922;
+  --color-attention-emphasis: #9a6700;
   --color-done-fg: #8250df;
+  --color-done-emphasis: #6f42c1;
   --color-sponsors-fg: #db61a2;
+  --color-sponsors-emphasis: #bc4c00;
   --color-fg-default: #c9d1d9;
   --color-fg-muted: #8b949e;
   --color-fg-subtle: #6e7681;

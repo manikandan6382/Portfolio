@@ -63,8 +63,7 @@ const Contact = () => {
     <section
       ref={contactRef}
       id="contact"
-      className="section"
-      style={{ background: 'var(--color-canvas-default)' }}
+      className="section relative overflow-hidden space-background"
     >
       <div className="container">
         {/* Section Header */}

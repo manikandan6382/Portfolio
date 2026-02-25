@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PROJECTS } from '../utils/constants';
-import { ExternalLink, Github, Filter, Code, Globe, Star } from 'lucide-react';
+import { Github, ExternalLink, Code, Palette, Zap, Star, Globe } from 'lucide-react';
+import { ThreeCanvas, ParticleBackground } from '../animations/threeScenes.jsx';
 
 const Projects = () => {
   const projectsRef = useRef(null);
@@ -245,9 +246,9 @@ const Projects = () => {
     <section
       ref={projectsRef}
       id="projects"
-      className="section"
-      style={{ background: 'var(--color-canvas-default)' }}
+      className="section relative overflow-hidden space-background"
     >
+
       <div className="container">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -256,8 +257,7 @@ const Projects = () => {
               Projects
             </h2>
             <p className="section-subtitle mx-auto">
-              Explore my recent work and side projects. Each project represents a unique challenge 
-              and learning opportunity in frontend development.
+              Explore my recent work and professional projects
             </p>
           </div>
         </div>

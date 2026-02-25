@@ -9,40 +9,84 @@ const About = () => {
   const [activeTab, setActiveTab] = useState('experience');
 
   useEffect(() => {
-    aboutAnimations();
+    // Remove opacity-0 from all animate-on-scroll elements after page load
+    setTimeout(() => {
+      const elements = aboutRef.current?.querySelectorAll('.animate-on-scroll');
+      elements?.forEach((el) => {
+        el.classList.remove('opacity-0');
+        el.classList.add('animate-fadeInUp');
+      });
+    }, 100);
   }, []);
 
+  useEffect(() => {
+    // Handle tab changes - remove opacity from new timeline items
+    setTimeout(() => {
+      const timelineItems = aboutRef.current?.querySelectorAll('.timeline-item');
+      timelineItems?.forEach((item, index) => {
+        setTimeout(() => {
+          item.classList.remove('opacity-0');
+          item.classList.add('animate-fadeInUp');
+        }, index * 100);
+      });
+    }, 50);
+  }, [activeTab]);
+
   const TimelineItem = ({ item, index }) => (
-    <div className="timeline-item relative flex items-center mb-8 opacity-0">
-      <div className="absolute left-0 w-4 h-4 bg-neon-purple rounded-full z-10"></div>
-      <div className="absolute left-2 w-0.5 h-full bg-gradient-to-b from-neon-purple to-transparent"></div>
-      <div className="ml-8 glass p-6 rounded-lg border border-gray-700 hover:border-neon-purple/50 transition-all duration-300">
-        <div className="flex items-center gap-2 mb-2">
-          <h3 className="text-xl font-poppins font-semibold text-white">{item.title}</h3>
-          {item.company && <Briefcase size={16} className="text-neon-purple" />}
-          {item.degree && <Book size={16} className="text-neon-blue" />}
+    <div className="timeline-item relative flex items-center mb-8 opacity-0 animate-on-scroll" style={{ animationDelay: `${index * 0.1}s` }}>
+      <div className="absolute left-0 w-4 h-4 rounded-full z-10" style={{ backgroundColor: 'var(--color-accent-fg)' }}></div>
+      <div className="absolute left-2 w-0.5 h-full" style={{ background: 'linear-gradient(to bottom, var(--color-accent-fg), transparent)' }}></div>
+      
+      <div className="ml-8 card p-6 flex-1">
+        <div className="flex items-center justify-between mb-2">
+          <h4 className="text-xl font-semibold" style={{ color: 'var(--color-header-text)' }}>
+            {item.title || item.degree}
+          </h4>
+          <span className="text-sm px-3 py-1 rounded-full" style={{ 
+            backgroundColor: 'var(--color-accent-emphasis)',
+            color: 'var(--color-accent-fg)'
+          }}>
+            {item.period}
+          </span>
         </div>
-        <p className="text-gray-400 mb-1">{item.company || item.institution}</p>
-        <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
-          <div className="flex items-center gap-1">
-            <MapPin size={12} />
-            <span>{item.location}</span>
-          </div>
-          <div className="flex items-center gap-1">
-            <Calendar size={12} />
-            <span>{item.period}</span>
-          </div>
-        </div>
-        <p className="text-gray-300 mb-3">{item.description}</p>
+        
+        {item.company && (
+          <p className="text-lg mb-2" style={{ color: 'var(--color-accent-fg)' }}>
+            {item.company}
+          </p>
+        )}
+        
+        {item.institution && (
+          <p className="text-lg mb-2" style={{ color: 'var(--color-accent-fg)' }}>
+            {item.institution}
+          </p>
+        )}
+        
+        {item.location && (
+          <p className="text-sm text-muted mb-3">
+            📍 {item.location}
+          </p>
+        )}
+        
+        {item.field && (
+          <p className="text-sm text-muted mb-3">
+            📚 {item.field}
+          </p>
+        )}
+        
+        <p className="text-muted mb-4">
+          {item.description}
+        </p>
+        
         {item.achievements && (
-          <ul className="space-y-1">
+          <div className="space-y-2">
             {item.achievements.map((achievement, idx) => (
-              <li key={idx} className="text-gray-400 text-sm flex items-start gap-2">
-                <span className="text-neon-purple mt-1">▸</span>
+              <div key={idx} className="flex items-center gap-2 text-sm text-muted">
+                <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--color-success-fg)' }}></div>
                 <span>{achievement}</span>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         )}
       </div>
     </div>
@@ -66,14 +110,8 @@ const About = () => {
     <section
       ref={aboutRef}
       id="about"
-      className="relative min-h-screen py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-dark-bg to-dark-bg/95"
+      className="section relative overflow-hidden space-background"
     >
-      {/* 3D Background */}
-      <div className="absolute inset-0 z-0 opacity-30">
-        <ThreeCanvas cameraPosition={[0, 0, 6]}>
-          <AboutScene />
-        </ThreeCanvas>
-      </div>
 
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section Title */}
@@ -142,22 +180,24 @@ const About = () => {
             <div className="flex gap-4 mb-8">
               <button
                 onClick={() => setActiveTab('experience')}
-                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                className={`btn transition-all duration-200 ${
                   activeTab === 'experience'
-                    ? 'bg-gradient-to-r from-neon-purple to-neon-blue text-white'
-                    : 'glass text-gray-400 hover:text-white border border-gray-700'
+                    ? 'btn-primary'
+                    : ''
                 }`}
               >
+                <Briefcase size={16} className="mr-2" />
                 Experience
               </button>
               <button
                 onClick={() => setActiveTab('education')}
-                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                className={`btn transition-all duration-200 ${
                   activeTab === 'education'
-                    ? 'bg-gradient-to-r from-neon-purple to-neon-blue text-white'
-                    : 'glass text-gray-400 hover:text-white border border-gray-700'
+                    ? 'btn-primary'
+                    : ''
                 }`}
               >
+                <Book size={16} className="mr-2" />
                 Education
               </button>
             </div>
